@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import BrandLogo from './BrandLogo';
 import {
   Briefcase,
   User,
@@ -34,17 +35,7 @@ const Navbar = () => {
           {/* Brand Logo */}
           <div className="flex items-center gap-8">
             <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm shadow-indigo-200">
-                <Briefcase className="w-5 h-5" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-lg text-slate-900 tracking-tight leading-tight">
-                  Talent<span className="text-indigo-600">Sync</span>
-                </span>
-                <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400">
-                  Recruitment System
-                </span>
-              </div>
+              <BrandLogo subtitle="Recruitment platform" />
             </Link>
 
             {/* Desktop Navigation Links */}

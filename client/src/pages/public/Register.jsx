@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import BrandLogo from '../../components/BrandLogo';
 import FormInput from '../../components/FormInput';
 import { Briefcase, UserCheck, ArrowRight, Building } from 'lucide-react';
 
@@ -67,12 +68,7 @@ const Register = () => {
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <Link to="/" className="flex items-center justify-center gap-2 mb-2">
-          <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-100">
-            <Briefcase className="w-5 h-5" />
-          </div>
-          <span className="font-extrabold text-xl text-slate-900 tracking-tight">
-            Talent<span className="text-indigo-600">Sync</span>
-          </span>
+          <BrandLogo size="auth" subtitle="Recruitment platform" />
         </Link>
         <h2 className="text-center text-2xl font-bold text-slate-900 tracking-tight">
           Create a new account

@@ -1,4 +1,4 @@
-# TalentSync - Recruitment Management System (MERN Stack)
+# HireWave - Recruitment Platform (MERN Stack)
 
 A production-ready full-stack Recruitment Management System (RMS) built on the MERN stack with a clean, modern **Light Theme**.
 
