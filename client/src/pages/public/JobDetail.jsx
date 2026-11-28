@@ -7,6 +7,7 @@ import StatusBadge from '../../components/StatusBadge';
 import Modal from '../../components/Modal';
 import Spinner from '../../components/Spinner';
 import FormInput from '../../components/FormInput';
+import ResumeDropzone from '../../components/ResumeDropzone';
 import {
   MapPin,
   Calendar,
@@ -94,9 +95,7 @@ const JobDetail = () => {
         const formData = new FormData();
         formData.append('resume', selectedFile);
 
-        const uploadRes = await api.post('/profile/resume', formData, {
-          headers: { 'Content-Type': 'multipart/form-data' }
-        });
+        const uploadRes = await api.post('/profile/resume', formData);
 
         if (uploadRes.data?.success) {
           resumeUrlToUse = uploadRes.data.resumeUrl;
@@ -349,47 +348,43 @@ const JobDetail = () => {
           </p>
 
           {/* Resume Selection */}
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+            <div className="space-y-4 rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-4 sm:p-5">
             <span className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
               Resume Attachment <span className="text-rose-500">*</span>
             </span>
 
             {profileResumeUrl && (
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-700">
+              <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 text-xs font-medium text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50/40">
                 <input
                   type="radio"
                   name="resumeOpt"
                   checked={resumeOption === 'profile'}
                   onChange={() => setResumeOption('profile')}
-                  className="text-indigo-600 focus:ring-indigo-500"
+                  className="mt-0.5 text-indigo-600 focus:ring-indigo-500"
                 />
-                <span>Use resume from profile: <strong className="font-mono text-slate-800">{profileResumeUrl}</strong></span>
+                <span className="min-w-0">Use resume from profile <strong className="mt-1 block truncate font-mono text-[11px] text-slate-500">{profileResumeUrl}</strong></span>
               </label>
             )}
 
-            <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-700">
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 text-xs font-medium text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50/40">
               <input
                 type="radio"
                 name="resumeOpt"
                 checked={resumeOption === 'upload'}
                 onChange={() => setResumeOption('upload')}
-                className="text-indigo-600 focus:ring-indigo-500"
+                className="mt-0.5 text-indigo-600 focus:ring-indigo-500"
               />
-              <span>Upload a new resume file (PDF, DOC, DOCX - max 2 MB)</span>
+              <span>Attach a new resume<span className="mt-1 block text-[11px] font-normal text-slate-500">PDF, DOC, or DOCX · up to 2 MB</span></span>
             </label>
 
             {resumeOption === 'upload' && (
-              <div className="pt-2">
-                <input
-                  type="file"
-                  accept=".pdf,.doc,.docx"
-                  onChange={(e) => setSelectedFile(e.target.files[0])}
-                  className="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer"
-                />
-                <span className="text-[11px] text-slate-400 mt-1 block">
-                  Accepted formats: .pdf, .doc, .docx. Maximum size: 2 MB.
-                </span>
-              </div>
+              <ResumeDropzone
+                id="job-application-resume"
+                file={selectedFile}
+                onFileChange={setSelectedFile}
+                onError={toast.error}
+                disabled={submitting}
+              />
             )}
           </div>
 
