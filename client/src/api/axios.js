@@ -10,9 +10,6 @@ const apiBaseUrl = /\/api$/i.test(normalizedApiUrl)
 
 const api = axios.create({
   baseURL: apiBaseUrl,
-  headers: {
-    'Content-Type': 'application/json',
-  },
 });
 
 // Request interceptor: attach Bearer token if present in localStorage
