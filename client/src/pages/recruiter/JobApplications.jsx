@@ -17,7 +17,8 @@ import {
   Briefcase,
   CheckCircle,
   Eye,
-  Mail
+  Mail,
+  CalendarPlus
 } from 'lucide-react';
 
 const JobApplications = () => {
@@ -27,6 +28,11 @@ const JobApplications = () => {
   const [loading, setLoading] = useState(true);
   const [selectedApp, setSelectedApp] = useState(null); // Candidate detail modal
   const [updatingId, setUpdatingId] = useState(null);
+  const [scheduleApp, setScheduleApp] = useState(null);
+  const [scheduleAt, setScheduleAt] = useState('');
+  const [durationMinutes, setDurationMinutes] = useState(30);
+  const [interviewNotes, setInterviewNotes] = useState('');
+  const [scheduling, setScheduling] = useState(false);
 
   const toast = useToast();
 
@@ -65,6 +71,28 @@ const JobApplications = () => {
       toast.error(err.response?.data?.message || 'Failed to update application status');
     } finally {
       setUpdatingId(null);
+    }
+  };
+
+  const handleScheduleInterview = async (event) => {
+    event.preventDefault();
+    if (!scheduleApp) return;
+    try {
+      setScheduling(true);
+      await api.post('/interviews', {
+        applicationId: scheduleApp._id,
+        scheduledAt: new Date(scheduleAt).toISOString(),
+        durationMinutes: Number(durationMinutes),
+        notes: interviewNotes
+      });
+      toast.success(`Video interview invited for ${scheduleApp.applicant?.name || 'candidate'}`);
+      setScheduleApp(null);
+      setScheduleAt('');
+      setInterviewNotes('');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not schedule interview');
+    } finally {
+      setScheduling(false);
     }
   };
 
@@ -202,13 +230,14 @@ const JobApplications = () => {
 
                       {/* Action */}
                       <td className="px-6 py-4 text-right">
-                        <button
-                          onClick={() => setSelectedApp(app)}
-                          className="inline-flex items-center gap-1 px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          Review Profile
-                        </button>
+                        <div className="flex justify-end gap-2">
+                          <button type="button" onClick={() => { setScheduleApp(app); setScheduleAt(''); }} className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">
+                            <CalendarPlus className="w-3.5 h-3.5" /> Interview
+                          </button>
+                          <button onClick={() => setSelectedApp(app)} className="inline-flex items-center gap-1 px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition">
+                            <Eye className="w-3.5 h-3.5" /> Review
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -349,6 +378,27 @@ const JobApplications = () => {
           </div>
         </Modal>
       )}
+
+      <Modal isOpen={!!scheduleApp} onClose={() => !scheduling && setScheduleApp(null)} title={`Schedule video interview${scheduleApp?.applicant?.name ? ` with ${scheduleApp.applicant.name}` : ''}`}>
+        <form onSubmit={handleScheduleInterview} className="space-y-4">
+          <p className="text-sm text-slate-600">HireWave creates a unique Jitsi room and shows its invite on both dashboards. Keep the meeting link private; anyone with the link may be able to join.</p>
+          <label className="block text-sm font-semibold text-slate-700">Date and time
+            <input type="datetime-local" required value={scheduleAt} min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000 + 60000).toISOString().slice(0, 16)} onChange={(event) => setScheduleAt(event.target.value)} className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus:border-indigo-500 focus:outline-none" />
+          </label>
+          <label className="block text-sm font-semibold text-slate-700">Duration
+            <select value={durationMinutes} onChange={(event) => setDurationMinutes(event.target.value)} className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal">
+              {[15, 30, 45, 60, 90, 120, 180].map((minutes) => <option key={minutes} value={minutes}>{minutes} minutes</option>)}
+            </select>
+          </label>
+          <label className="block text-sm font-semibold text-slate-700">Message or interview notes <span className="font-normal text-slate-400">(optional)</span>
+            <textarea maxLength={1000} rows={3} value={interviewNotes} onChange={(event) => setInterviewNotes(event.target.value)} placeholder="Add preparation details for the candidate" className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" />
+          </label>
+          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+            <button type="button" onClick={() => setScheduleApp(null)} disabled={scheduling} className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+            <button type="submit" disabled={scheduling || !scheduleAt} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">{scheduling ? 'Scheduling…' : 'Send interview invite'}</button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 };
