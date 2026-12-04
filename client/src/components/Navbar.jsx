@@ -13,6 +13,7 @@ import {
   X,
   Layers,
 } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 const Navbar = () => {
   const { user, isAuthenticated, logout, isDemoMode } = useAuth();
@@ -29,7 +30,7 @@ const Navbar = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav className="bg-white border-b border-slate-200/90 sticky top-0 z-40">
+    <nav className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 shadow-sm shadow-slate-900/[0.025] backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/85">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           {/* Brand Logo */}
@@ -123,6 +124,7 @@ const Navbar = () => {
 
           {/* Desktop Right Hand Side (Auth buttons / Profile) */}
           <div className="hidden md:flex items-center space-x-3">
+            <ThemeToggle />
             {isAuthenticated ? (
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2 pl-3 border-l border-slate-200">
@@ -167,6 +169,7 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <div className="flex md:hidden items-center">
+            <ThemeToggle compact />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition"

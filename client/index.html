@@ -7,6 +7,14 @@
     <meta name="description" content="HireWave connects great people with great opportunities through a streamlined recruitment platform." />
     <meta name="theme-color" content="#4f46e5" />
     <link rel="icon" type="image/svg+xml" href="/hirewave-mark.svg" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('hirewave-theme');
+        const useDarkTheme = savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', useDarkTheme);
+        document.documentElement.style.colorScheme = useDarkTheme ? 'dark' : 'light';
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

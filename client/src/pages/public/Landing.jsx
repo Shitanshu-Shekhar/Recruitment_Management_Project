@@ -27,7 +27,7 @@ const Landing = () => {
   return (
     <div className="bg-slate-50 min-h-screen flex flex-col">
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+      <section className="landing-hero relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold mb-6 shadow-sm">
@@ -35,8 +35,8 @@ const Landing = () => {
               <span>Full-Stack MERN Recruitment Platform</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight sm:leading-none">
-              Streamline Hiring & <span className="text-indigo-600">Land Your Dream Job</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-slate-900 tracking-tight leading-tight sm:leading-[1.02]">
+              Streamline Hiring & <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 bg-clip-text text-transparent">Land Your Dream Job</span>
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
@@ -109,7 +109,7 @@ const Landing = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Card 1 */}
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+            <div className="feature-card bg-slate-50 border border-slate-200/80 rounded-2xl p-6 shadow-sm">
               <div className="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4">
                 <Users className="w-6 h-6" />
               </div>
@@ -125,7 +125,7 @@ const Landing = () => {
             </div>
 
             {/* Card 2 */}
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+            <div className="feature-card bg-slate-50 border border-slate-200/80 rounded-2xl p-6 shadow-sm">
               <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
                 <Briefcase className="w-6 h-6" />
               </div>
@@ -141,7 +141,7 @@ const Landing = () => {
             </div>
 
             {/* Card 3 */}
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+            <div className="feature-card bg-slate-50 border border-slate-200/80 rounded-2xl p-6 shadow-sm">
               <div className="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
                 <ShieldCheck className="w-6 h-6" />
               </div>
